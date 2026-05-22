@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1612">
+<title>Vol.02 — 좋아하는 사람 앞에서 작아지는 이유</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1612;
+  --bg-deep: #0f0c08;
+  --panel: #251f1a;
+  --panel-2: #2c2520;
+  --line: #322a23;
+  --ink: #f0ece4;
+  --sub: #a09885;
+  --mute: #5a5040;
+  --accent: #c4614a;
+  --accent-soft: rgba(196,97,74,0.12);
+  --gold: #d8a050;
+  --gold-soft: rgba(216,160,80,0.1);
+  --paper: #faf6ee;
+  --paper-ink: #2a2018;
+  --paper-sub: #6a5b48;
+  --paper-line: #e6dccb;
+  --serif: 'Noto Serif KR', serif;
+  --sans: 'Noto Sans KR', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============ 표지 ============ */
+.cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 80px 24px 100px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(196,97,74,0.18) 0%, transparent 60%),
+    linear-gradient(180deg, #1a1612 0%, #110d09 100%);
+  position: relative;
+}
+
+.cover-eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 36px;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 16px;
+}
+
+.cover-eyebrow::before, .cover-eyebrow::after {
+  content:''; width: 32px; height: 1px;
+  background: var(--accent); opacity: 0.5;
+}
+
+.cover-vol {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 7vw, 60px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 28px;
+  letter-spacing: -0.3px;
+  white-space: pre-line;
+  max-width: 600px;
+}
+
+.cover-sub {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--sub);
+  max-width: 460px;
+  line-height: 1.85;
+  margin-bottom: 56px;
+  font-style: italic;
+}
+
+.cover-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border: none;
+  font-family: var(--sans);
+  transition: all 0.2s ease;
+}
+
+.cover-cta:hover { background: #d97a5c; transform: translateY(-2px); }
+.cover-cta:active { transform: translateY(0); }
+
+.cover-scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--mute);
+  text-transform: uppercase;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.4; }
+  50% { transform: translate(-50%, 6px); opacity: 0.8; }
+}
+
+/* ============ 왜 봐야 하는가 ============ */
+.why {
+  padding: 100px 24px 80px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.why-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.why-title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 4.5vw, 36px);
+  font-weight: 700;
+  margin-bottom: 36px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.why-list {
+  list-style: none;
+  margin-bottom: 48px;
+}
+
+.why-list li {
+  font-size: 15.5px;
+  color: var(--sub);
+  padding: 18px 0 18px 30px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  line-height: 1.75;
+}
+
+.why-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 28px;
+  width: 14px; height: 1px;
+  background: var(--accent);
+}
+
+.why-list li:last-child { border-bottom: none; }
+
+.why-promise {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 24px 28px;
+}
+
+.why-promise-head {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.why-promise p {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+/* ============ 목차 ============ */
+.toc {
+  padding: 90px 24px 100px;
+  background: var(--bg-deep);
+  position: relative;
+}
+
+.toc::before {
+  content:''; position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 1px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+
+.toc-inner { max-width: 1100px; margin: 0 auto; }
+
+.toc-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.toc-heading {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.toc-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 48px;
+  letter-spacing: 1px;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.toc-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 22px 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  align-items: start;
+  text-align: left;
+}
+
+.toc-card:hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196,97,74,0.1);
+}
+
+.toc-card:active { transform: translateY(0); }
+
+.toc-num {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.toc-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.45;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.toc-card-hook {
+  font-size: 12.5px;
+  color: var(--sub);
+  line-height: 1.55;
+  font-family: var(--serif);
+}
+
+/* ============ 시리즈 흐름 (vol 간 연결) ============ */
+.series-nav {
+  padding: 90px 24px 60px;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+.sn-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.sn-title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.8vw, 30px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+.sn-cards { display: grid; gap: 12px; }
+
+.sn-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 26px 28px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.sn-card:not(.is-future):hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196,97,74,0.12);
+}
+
+.sn-card-arrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.sn-card-vol {
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.sn-card-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sn-card-sub {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--sub);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.sn-card.is-future {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sn-card.is-future .sn-card-arrow { color: var(--mute); }
+
+.sn-back {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.sn-back a {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--sub);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+  transition: all 0.15s;
+}
+
+.sn-back a:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 700px) {
+  .series-nav { padding: 70px 20px 50px; }
+  .sn-card { padding: 22px 22px; }
+  .sn-card-title { font-size: 16px; }
+}
+
+/* ============ 푸터 ============ */
+.footer {
+  padding: 60px 24px 80px;
+  text-align: center;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.footer-tag {
+  font-size: 11px;
+  color: var(--mute);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  letter-spacing: 0.5px;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: var(--mute);
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.footer-copy strong { color: var(--sub); }
+
+/* ============ 모달 ============ */
+.modal {
+  position: fixed; inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.is-open { display: flex; }
+
+.modal-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(6px);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper-ink);
+  width: 92%;
+  max-width: 720px;
+  height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--paper-line);
+  background: #f0e9da;
+  flex-shrink: 0;
+}
+
+.nav-info {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--paper-sub);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.modal-close {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(0,0,0,0.04);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--paper-ink);
+  font-family: var(--sans);
+  border-radius: 50%;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-weight: 300;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding: 36px 36px 24px;
+  font-family: var(--serif);
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--paper-line);
+  background: #f0e9da;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: var(--sans);
+  text-align: left;
+  transition: background 0.15s;
+  color: var(--paper-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 64px;
+  justify-content: center;
+}
+
+.nav-btn:hover:not(:disabled) { background: rgba(196,97,74,0.08); }
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-btn.nav-next { text-align: right; align-items: flex-end; }
+.nav-btn.nav-prev { border-right: 1px solid var(--paper-line); }
+
+.nav-arrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--paper-sub);
+  font-weight: 600;
+}
+
+.nav-btn:hover:not(:disabled) .nav-arrow { color: var(--accent); }
+
+.nav-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--paper-ink);
+  line-height: 1.4;
+  font-family: var(--sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.nav-empty {
+  font-size: 12px;
+  color: var(--paper-sub);
+  font-style: italic;
+}
+
+.mb-ch-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.mb-title {
+  font-size: clamp(22px, 3.8vw, 30px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+  letter-spacing: -0.3px;
+}
+
+.mb-lead {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--paper-sub);
+  font-style: italic;
+  margin-bottom: 36px;
+  padding: 12px 18px;
+  border-left: 3px solid var(--accent);
+  background: rgba(196,97,74,0.04);
+  line-height: 1.7;
+}
+
+.mb-section { margin-bottom: 36px; }
+
+.mb-section:last-child { margin-bottom: 0; }
+
+.mb-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.mb-story {
+  font-size: 15px;
+  line-height: 1.95;
+  background: rgba(196,97,74,0.06);
+  padding: 20px 24px;
+  font-family: var(--serif);
+}
+
+.mb-body p {
+  font-size: 15.5px;
+  line-height: 2.0;
+  margin-bottom: 18px;
+  color: var(--paper-ink);
+}
+
+.mb-body p:last-child { margin-bottom: 0; }
+
+.mb-body blockquote {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--accent);
+  text-align: center;
+  margin: 32px 12px;
+  padding: 20px 24px;
+  line-height: 1.7;
+  font-weight: 600;
+  border-top: 1px solid rgba(196,97,74,0.25);
+  border-bottom: 1px solid rgba(196,97,74,0.25);
+}
+
+.mb-body strong {
+  color: #a8462c;
+  font-weight: 700;
+}
+
+.mb-body em {
+  font-style: italic;
+  color: #5a4634;
+}
+
+.mb-summary {
+  background: rgba(0,0,0,0.04);
+  padding: 22px 26px;
+}
+
+.mb-summary ul { list-style: none; }
+
+.mb-summary li {
+  padding: 8px 0 8px 22px;
+  position: relative;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--paper-ink);
+}
+
+.mb-summary li::before {
+  content: '◇';
+  position: absolute;
+  left: 0; top: 8px;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.mb-ws {
+  background: var(--gold-soft);
+  border: 1px solid rgba(216,160,80,0.3);
+  padding: 24px 26px;
+}
+
+.mb-ws-heading {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--paper-ink);
+}
+
+.mb-ws-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(216,160,80,0.2);
+}
+
+.mb-ws-item:last-child { border-bottom: none; padding-bottom: 0; }
+.mb-ws-item:first-child { padding-top: 0; }
+
+.mb-ws-label {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #b07020;
+  margin-bottom: 6px;
+}
+
+.mb-ws-desc {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--paper-ink);
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.mb-ws-fix {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--paper-sub);
+  padding-left: 14px;
+  border-left: 2px solid rgba(196,97,74,0.4);
+  line-height: 1.75;
+}
+
+/* ============ 모바일 ============ */
+@media (max-width: 700px) {
+  .cover { padding: 60px 20px 80px; }
+  .cover-eyebrow { font-size: 10px; letter-spacing: 4px; margin-bottom: 28px; }
+  .cover-eyebrow::before, .cover-eyebrow::after { width: 20px; }
+  .cover-vol { font-size: 16px; }
+  .cover-sub { font-size: 15px; margin-bottom: 44px; }
+  .cover-cta { padding: 14px 32px; font-size: 12px; }
+
+  .why { padding: 70px 20px 60px; }
+  .why-list li { font-size: 14.5px; padding: 16px 0 16px 26px; }
+
+  .toc { padding: 70px 18px 80px; }
+  .toc-grid { grid-template-columns: 1fr; gap: 8px; }
+  .toc-card { padding: 20px 18px; grid-template-columns: 32px 1fr; gap: 12px; }
+  .toc-num { font-size: 22px; }
+  .toc-card-title { font-size: 14px; }
+
+  .modal { padding: 0; }
+  .modal-content {
+    width: 100%; height: 100vh; height: 100dvh;
+    max-width: 100%;
+    border-radius: 0;
+  }
+  .modal-body { padding: 28px 20px 24px; }
+  .modal-topbar { padding: 10px 14px; }
+  .modal-close { width: 34px; height: 34px; font-size: 20px; }
+  .nav-btn { padding: 12px 14px; min-height: 58px; }
+  .nav-arrow { font-size: 9px; letter-spacing: 1.5px; }
+  .nav-title { font-size: 12px; -webkit-line-clamp: 2; }
+  .mb-title { font-size: 22px; }
+  .mb-body p { font-size: 15px; line-height: 1.95; }
+  .mb-story { font-size: 14.5px; padding: 18px 20px; }
+  .mb-body blockquote { font-size: 15.5px; margin: 24px 4px; padding: 18px 18px; }
+  .mb-summary { padding: 18px 22px; }
+  .mb-ws { padding: 20px 22px; }
+}
+
+/* 스크롤바 (모달 안) */
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<section class="cover">
+  <div class="cover-eyebrow">감정 심리 시리즈</div>
+  <div class="cover-vol">Vol.02</div>
+  <h1 class="cover-title">좋아하는 사람 앞에서
+작아지는 이유</h1>
+  <p class="cover-sub">왜 나는 그 사람 앞에서만 내가 아닌 것 같을까</p>
+  <button class="cover-cta" onclick="scrollToWhy()">왜 봐야 하는지 보기 ↓</button>
+  <div class="cover-scroll-hint">SCROLL</div>
+</section>
+
+<!-- 왜 봐야 하는가 -->
+<section class="why" id="why">
+  <div class="why-eyebrow">이런 적이 있다면</div>
+  <h2 class="why-title">혹시 불안하신가요?</h2>
+  <ul class="why-list">
+    <li>친구들이랑은 농담도 잘하는데 그 사람 앞에선 한 마디도 안 나온다면</li>
+    <li>잘 보이려고 옷을 세 번 갈아입었는데 막상 만나니 더 굳었다면</li>
+    <li>신호인지 아닌지 같은 메시지를 100번째 다시 읽고 있다면</li>
+    <li>하루 종일 그 사람 생각만 하느라 일이 손에 안 잡힌다면</li>
+    <li>"내가 진짜 좋아하는 건지 익숙한 건지" 의심이 들기 시작했다면</li>
+  </ul>
+  <div class="why-promise">
+    <div class="why-promise-head">이 책이 약속하는 것</div>
+    <p>잘 보이려고 할수록 못 보이는 역설을 풀어줍니다. 노력의 방향을 바꾸면 자연스러움이 따라옵니다 — 그 사람 앞에서도. 좋아하는 감정이 자기 감시를 어떻게 켜는지, 그걸 끄지 않고 다루는 법을 배웁니다.</p>
+  </div>
+</section>
+
+<!-- 목차 -->
+<section class="toc" id="toc">
+  <div class="toc-inner">
+    <div class="toc-eyebrow">Table of Contents · 20 Chapters</div>
+    <h2 class="toc-heading">목차</h2>
+    <p class="toc-sub">제목을 클릭하면 챕터를 바로 읽을 수 있어요</p>
+    <div class="toc-grid">
+      <button class="toc-card" onclick="openChapter(0)">
+        <span class="toc-num">01</span>
+        <div>
+          <h3 class="toc-card-title">왜 좋아하면 말이 어색해지는가</h3>
+          <p class="toc-card-hook">자연스럽고 싶은데 자연스러울 수 없는 구조. 그 사람 앞에서만 작동이 안 되는 이유.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(1)">
+        <span class="toc-num">02</span>
+        <div>
+          <h3 class="toc-card-title">잘 보이고 싶어서 오히려 못 보이는 역설</h3>
+          <p class="toc-card-hook">노력이 역효과를 내는 이유와 빠져나오는 법.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(2)">
+        <span class="toc-num">03</span>
+        <div>
+          <h3 class="toc-card-title">그 사람 생각만 하면 집중이 안 되는 이유</h3>
+          <p class="toc-card-hook">뇌가 좋아하는 대상을 처리하는 방식. 멈추려 해도 멈춰지지 않는 구조.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(3)">
+        <span class="toc-num">04</span>
+        <div>
+          <h3 class="toc-card-title">나를 좋아하는지 아닌지 확신이 안 설 때</h3>
+          <p class="toc-card-hook">시그널을 잘못 읽는 이유와 읽는 법.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(4)">
+        <span class="toc-num">05</span>
+        <div>
+          <h3 class="toc-card-title">먼저 고백해야 할까 기다려야 할까</h3>
+          <p class="toc-card-hook">타이밍보다 더 중요한 한 가지.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(5)">
+        <span class="toc-num">06</span>
+        <div>
+          <h3 class="toc-card-title">관심 있는 척 없는 척 밀당이 피곤한 이유</h3>
+          <p class="toc-card-hook">게임처럼 느껴지는 썸이 지속될 수 없는 구조.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(6)">
+        <span class="toc-num">07</span>
+        <div>
+          <h3 class="toc-card-title">친한 사이에서 썸으로 넘어갈 때 생기는 일</h3>
+          <p class="toc-card-hook">관계가 달라지는 경계선을 어떻게 넘는가.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(7)">
+        <span class="toc-num">08</span>
+        <div>
+          <h3 class="toc-card-title">그 사람과 있을 때만 유독 예민해지는 이유</h3>
+          <p class="toc-card-hook">감정의 날이 선다는 것이 의미하는 것.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(8)">
+        <span class="toc-num">09</span>
+        <div>
+          <h3 class="toc-card-title">카톡 문자체 하나에 해석이 달라지는 이유</h3>
+          <p class="toc-card-hook">텍스트에서 감정을 읽으려 할 때 생기는 왜곡.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(9)">
+        <span class="toc-num">10</span>
+        <div>
+          <h3 class="toc-card-title">단둘이 만나자는 말을 어떻게 해야 할까</h3>
+          <p class="toc-card-hook">자연스럽게 만들 수 있는 상황 설계법.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(10)">
+        <span class="toc-num">11</span>
+        <div>
+          <h3 class="toc-card-title">썸이 너무 오래되면 생기는 문제들</h3>
+          <p class="toc-card-hook">지금 이 관계가 앞으로 나아가고 있는지 판단하는 법.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(11)">
+        <span class="toc-num">12</span>
+        <div>
+          <h3 class="toc-card-title">거절당하는 게 두려워서 고백을 못 할 때</h3>
+          <p class="toc-card-hook">거절의 공포보다 더 무서운 것.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(12)">
+        <span class="toc-num">13</span>
+        <div>
+          <h3 class="toc-card-title">그 사람이 나를 어떻게 생각하는지 물어봐도 될까</h3>
+          <p class="toc-card-hook">직접 물어보는 것이 가능한 상황과 아닌 상황.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(13)">
+        <span class="toc-num">14</span>
+        <div>
+          <h3 class="toc-card-title">자꾸 비교하게 되는 전 사람의 그림자</h3>
+          <p class="toc-card-hook">새로운 관계에 과거가 끼어드는 이유.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(14)">
+        <span class="toc-num">15</span>
+        <div>
+          <h3 class="toc-card-title">좋아하는 감정을 숨기는 게 가능한가</h3>
+          <p class="toc-card-hook">감추려 할수록 더 티나는 이유.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(15)">
+        <span class="toc-num">16</span>
+        <div>
+          <h3 class="toc-card-title">주변에 그 사람 얘기를 자꾸 하게 될 때</h3>
+          <p class="toc-card-hook">언급의 빈도가 말해주는 것들.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(16)">
+        <span class="toc-num">17</span>
+        <div>
+          <h3 class="toc-card-title">그 사람의 다른 이성 친구가 신경 쓰일 때</h3>
+          <p class="toc-card-hook">질투가 나쁜 감정이 아닌 이유와 다뤄야 하는 방식.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(17)">
+        <span class="toc-num">18</span>
+        <div>
+          <h3 class="toc-card-title">혼자 좋아하는 게 맞는 건지 의심이 들 때</h3>
+          <p class="toc-card-hook">짝사랑을 계속해야 할지 판단하는 기준.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(18)">
+        <span class="toc-num">19</span>
+        <div>
+          <h3 class="toc-card-title">고백 후 거절당했을 때 어떻게 해야 할까</h3>
+          <p class="toc-card-hook">거절 이후 관계를 망치지 않는 방법.</p>
+        </div>
+      </button>
+      <button class="toc-card" onclick="openChapter(19)">
+        <span class="toc-num">20</span>
+        <div>
+          <h3 class="toc-card-title">썸이 끝나고 친구로 남는 게 가능한가</h3>
+          <p class="toc-card-hook">가능한 경우와 불가능한 경우를 구별하는 법.</p>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 시리즈 흐름 -->
+<section class="series-nav">
+  <div class="sn-eyebrow">시리즈 흐름</div>
+  <h2 class="sn-title">먼저 읽으면 더 깊어집니다</h2>
+  <div class="sn-cards">
+    <a class="sn-card" href="vol01.html">
+      <div class="sn-card-arrow">← 먼저 읽기</div>
+      <div class="sn-card-vol">Vol.01</div>
+      <div class="sn-card-title">답장이 늦을 때 머릿속에서 벌어지는 일</div>
+      <div class="sn-card-sub">불안의 구조를 알면 더 이상 휘둘리지 않는다</div>
+    </a>
+    <div class="sn-card is-future">
+      <div class="sn-card-arrow">다음 권 → · 출시 예정</div>
+      <div class="sn-card-vol">Vol.03</div>
+      <div class="sn-card-title">밀당에 지쳐버린 당신에게</div>
+      <div class="sn-card-sub">당기면 밀고 밀면 당기는 패턴에서 벗어나는 법</div>
+    </div>
+  </div>
+  <div class="sn-back"><a href="index.html">← 시리즈 인덱스로</a></div>
+</section>
+
+<!-- 푸터 -->
+<footer class="footer">
+  <div class="footer-tags">
+    <span class="footer-tag">#좋아하는데말이안나오는사람을위한책</span>
+    <span class="footer-tag">#썸심리학</span>
+    <span class="footer-tag">#자기감시</span>
+  </div>
+  <div class="footer-copy">
+    <strong>감정 심리 시리즈 · Vol.02</strong><br>
+    좋아하는데 왜 이렇게 불안하지 — 총 12권 시리즈 중 일부<br>
+    © MindFlow
+  </div>
+</footer>
+
+<!-- 모달 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-bg" onclick="closeModal()"></div>
+  <div class="modal-content">
+    <div class="modal-topbar">
+      <span class="nav-info" id="navInfo">1 / 20</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="nav-btn nav-prev" onclick="prevChapter()" aria-label="이전 챕터">
+        <div class="nav-arrow">← 이전</div>
+        <div class="nav-title" id="navPrevTitle">—</div>
+      </button>
+      <button class="nav-btn nav-next" onclick="nextChapter()" aria-label="다음 챕터">
+        <div class="nav-arrow">다음 →</div>
+        <div class="nav-title" id="navNextTitle">—</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [{"num": 1, "title": "왜 좋아하면 말이 어색해지는가", "lead": "자연스럽고 싶은데 자연스러울 수 없는 구조. 그 사람 앞에서만 작동이 안 되는 이유.", "story": "친구들이랑 있을 땐 농담도 잘하고 말도 술술 나오는데, 그 사람 앞에만 서면 다르다. <em>간단한 인사도 어색해진다.</em> 어제 머릿속에서 100번 연습했던 말이 막상 만나니 한 마디도 안 나온다.", "body_html": "<p>좋아하는 사람 앞에서 어색해지는 이유는 평소엔 자동으로 돌아가던 말하기 회로에 갑자기 \"감시 모드\"가 켜지기 때문이다. 평소엔 그냥 말하지만, 그 사람 앞에서는 <em>말하는 동시에 그 말이 어떻게 들릴지 머릿속으로 모니터링한다.</em></p>\n<blockquote>그 사람 앞에서 작아지는 건 내가 작아서가 아니다. 뇌가 두 가지 작업을 동시에 하느라 둘 다 잘 못하는 것뿐이다.</blockquote>\n<p>이걸 심리학에서 <strong>self-monitoring(자기 감시)</strong> 라고 한다. 자기 감시가 켜지면 뇌의 작업 메모리가 둘로 갈라진다. 한쪽은 대화에, 다른 쪽은 '내가 지금 어떻게 보이는가'에. 두 가지를 동시에 하면 두 가지 모두 잘 안 된다.</p>\n<p>결과: 평소 말투가 어색해지고, 표정은 굳고, 농담이 사라진다. 잘 보이려고 노력하는데 그 노력 자체가 부자연스러움을 만든다. <em>노력이 역효과를 내는 구조.</em></p>", "summary": ["좋아하면 자기 감시가 켜져 뇌의 작업 메모리가 둘로 갈라진다", "동시에 두 가지를 하면 둘 다 잘 안 된다 — 어색함의 정체", "어색함은 노력 부족이 아니라 과도한 의식의 결과다"], "ws": [{"label": "어색함", "desc": "평소엔 안 그러는데 그 사람 앞에서만 말이 막힌다.", "fix": "자기 감시는 의지로 못 끈다. 대신 주의를 상대에게 돌리기 — \"이 사람이 지금 무슨 얘기를 하지\" 듣기에 집중하면 자기 감시가 자동으로 줄어든다."}, {"label": "자기 검열", "desc": "한 마디 하기 전에 머릿속에서 5번 검열한다.", "fix": "검열할수록 말이 굳는다. \"맞춰서 말하기\" 대신 \"지금 진짜로 하고 싶은 말\"을 한 번만 묻기."}, {"label": "후회", "desc": "만난 후 \"왜 그 말을 했지\" 자려 누우면 떠오른다.", "fix": "상대는 내가 기억하는 것의 10%도 기억 못 한다. 자기 검열은 나만의 무대다."}, {"label": "회피", "desc": "아예 마주치지 않으려 한다.", "fix": "회피하면 다음 만남이 더 어색해진다. 짧고 가벼운 인사 한 번이 어색함의 누적을 끊는다."}]}, {"num": 2, "title": "잘 보이고 싶어서 오히려 못 보이는 역설", "lead": "노력이 역효과를 내는 이유와 빠져나오는 법.", "story": "오늘 만나기 전에 옷을 세 번 갈아입었다. 머리도 다시 정리했다. <em>완벽하게 준비했는데</em> 막상 만나니 평소보다 더 굳어 보인다. 거울 앞에서 연습한 미소가 어색한 느낌으로 나온다.", "body_html": "<p>잘 보이려는 노력은 보통 두 가지로 나타난다. 외모를 더 신경 쓰거나, 말을 더 잘하려 한다. 둘 다 의도와 반대 방향으로 작동하는 이유가 있다.</p>\n<p><strong>과도한 준비는 긴장도를 올린다.</strong> \"이번엔 진짜 잘해야 해\"라고 스스로에게 부담을 주는 순간, 자율신경이 각성 상태로 들어간다. 손에 땀이 나고 호흡이 얕아지고 표정이 굳는다. 평소 자연스러움이 사라진다.</p>\n<blockquote>잘 보이려고 노력할수록 노력의 흔적만 보인다. 자연스러움은 만들 수 없고 허락할 수 있을 뿐이다.</blockquote>\n<p><strong>잘 보이려는 의도가 보이는 순간 매력이 줄어든다.</strong> 사람들은 \"나에게 잘 보이려는 사람\"보다 \"자기다운 사람\"에 더 끌린다. 노력의 흔적이 보이면 \"부담스럽다\"는 신호로 읽힌다. <em>노력을 보이지 않는 것이 진짜 노력이다.</em></p>\n<p>역설의 출구는 \"이번에 망쳐도 괜찮다\"고 미리 허락하는 것이다. 망쳐도 괜찮다고 결정한 순간 긴장이 풀린다. 긴장이 풀리면 평소 모습이 나온다.</p>", "summary": ["과도한 준비는 긴장도를 올려 평소 자연스러움을 빼앗는다", "잘 보이려는 의도가 드러나면 매력이 줄어든다", "\"망쳐도 괜찮다\"고 허락하는 것이 역설의 출구다"], "ws": [{"label": "과도한 준비", "desc": "만나기 전 옷·머리·대화 다 시뮬레이션 돌리고 있다.", "fix": "한 가지만 신경 쓰기 — 옷 하나, 첫 인사 한 줄. 그 외엔 의도적으로 신경 끄기. 준비의 가짓수가 늘수록 긴장도가 같이 올라간다."}, {"label": "완벽주의", "desc": "\"실수하면 끝\"이라는 생각이 떠나지 않는다.", "fix": "관계는 실수 1번으로 깨지지 않는다. 작은 실수는 오히려 인간미가 된다. 완벽한 사람은 매력보다 거리감을 만든다."}, {"label": "자기 평가", "desc": "내가 한 행동 하나하나 점수 매기고 있다.", "fix": "평가 모드를 끄려면 상대를 평가 모드로 보지 않기. 내가 평가받는다고 느낄 때는 내가 상대를 평가하고 있을 때다."}, {"label": "비교", "desc": "SNS·다른 사람을 보며 \"나는 부족하다\" 결론짓는다.", "fix": "비교는 항상 내가 진다 — 다른 사람의 \"보여지는 면\"과 내 \"전부\"를 비교하기 때문. 비교 멈추는 것 자체가 자존감 회복이다."}]}, {"num": 3, "title": "그 사람 생각만 하면 집중이 안 되는 이유", "lead": "뇌가 좋아하는 대상을 처리하는 방식. 멈추려 해도 멈춰지지 않는 구조.", "story": "일을 시작하려는데 그 사람 생각이 들어왔다. 5분만, 하고 잠깐 인스타 들어갔다가 30분이 지났다. 일은 한 줄도 못 썼다. <em>\"왜 이렇게 집중이 안 되지\"</em> 답답한데 손은 또 핸드폰으로 간다.", "body_html": "<p>좋아하는 사람이 생기면 뇌가 그 사람에게 \"높은 우선순위\"를 매긴다. 뇌는 중요한 것에 더 많은 처리 용량을 할당하도록 설계됐는데, 좋아하는 감정은 그 우선순위를 거의 최상위로 올린다.</p>\n<p>그래서 평소엔 자동으로 무시되던 자극(알림 소리, 누군가의 옷 색깔, 카페 음악)이 그 사람과 조금이라도 연결되면 즉시 의식으로 들어온다. <em>차단되어야 할 정보가 차단되지 않는다.</em> 이게 \"집중이 안 된다\"의 정체다.</p>\n<blockquote>집중이 안 되는 건 의지력 부족이 아니다. 뇌가 그 사람을 \"중요\" 라벨로 처리하고 있는 것이다.</blockquote>\n<p>이걸 인지심리학에서 <strong>선택적 주의(selective attention)</strong> 의 무너짐이라고 한다. 평소엔 뇌가 100가지 자극 중 1가지만 의식으로 올리는데, 좋아하는 감정 상태에서는 그 필터링이 약해진다.</p>\n<p>해결책은 \"생각을 안 하기\"가 아니다. <strong>생각을 짧게 끝내는 연습</strong>이다. 떠오르면 \"또 왔구나\" 인정한 다음 다시 일로 돌아가기. 쫓아내려 할수록 더 길게 머문다.</p>", "summary": ["좋아하는 감정은 뇌의 처리 우선순위를 최상위로 올린다", "평소 차단되던 정보가 의식으로 올라와 집중이 흩어진다", "생각을 막는 게 아니라 짧게 끝내는 게 핵심이다"], "ws": [{"label": "침투", "desc": "일하다가도 그 사람 생각이 자꾸 끼어든다.", "fix": "\"안녕, 또 왔구나\" 한 번 인사하고 다시 일로. 무시하려 할수록 더 길게 머문다."}, {"label": "자기 비난", "desc": "\"왜 이렇게 집중을 못 하지\" 자책한다.", "fix": "뇌가 그 사람을 중요로 처리하는 중. 결함이 아니라 시스템이 작동하는 것. 자책 대신 호기심으로 관찰하기."}, {"label": "환경 의존", "desc": "핸드폰을 옆에 두고 일하고 있다.", "fix": "폰을 다른 방으로. 통제는 의지가 아니라 환경 설계로 — 손이 닿는 곳에 없으면 회로가 식는다."}, {"label": "과각성", "desc": "하루 종일 떨림과 흥분이 가시지 않는다.", "fix": "신체 진정이 먼저 — 따뜻한 차, 산책, 음악. 신체가 진정되면 인지 회복도 따라온다."}]}, {"num": 4, "title": "나를 좋아하는지 아닌지 확신이 안 설 때", "lead": "시그널을 잘못 읽는 이유와 읽는 법.", "story": "오늘 만났을 때 잘 웃어줬다. 메시지 답장도 빠르다. <em>근데 \"좋아한다\"고 말한 적은 없다.</em> 친한 친구라고 부르긴 하는데 그게 뭐다는 뜻일까. 신호를 받았다고 믿고 싶지만 확신이 없다.", "body_html": "<p>시그널을 못 읽는 이유는 시그널 자체가 약해서가 아니라 <strong>확증 편향</strong>이 작동하기 때문이다. 좋아하면 좋아한다는 신호만 보고, 의심이 들면 무관심 신호만 본다. 같은 행동을 정반대로 해석한다.</p>\n<p>강한 신호는 해석이 필요 없다 — 명백하다. 해석이 필요한 신호는 약하다는 뜻이고, 약한 신호로 결론을 내려고 하면 자기가 보고 싶은 답이 나온다.</p>\n<blockquote>강한 신호는 해석이 필요 없다. 해석이 필요한 신호는 그 자체로 \"아직 명확하지 않다\"는 답이다.</blockquote>\n<p>그래서 \"이거 좋아하는 신호일까?\" 질문이 반복된다면 답은 거의 \"아직 명확하지 않다\"다. 더 많은 시간이 필요하거나, 더 강한 신호가 와야 하거나, 직접 묻는 수밖에 없다.</p>\n<p>신호를 읽으려는 행동 자체가 에너지를 잡아먹는다. <strong>신호 읽기 대신 행동으로 검증</strong>하는 게 빠르다. 한 번 만나자고 직접 청하거나, 한 가지 진심을 표현해 보고 반응을 본다. 추측보다 정확하다.</p>", "summary": ["확증 편향이 작동해 같은 행동을 정반대로 해석한다", "강한 신호는 해석 불필요, 약한 신호는 답이 안 나온다", "신호 읽기보다 행동으로 검증하는 게 빠르고 정확하다"], "ws": [{"label": "추측 의존", "desc": "하루 종일 작은 행동의 의미를 분석한다.", "fix": "\"이게 신호인가\" 질문이 3번 반복되면 그만. 그 이상은 정확도가 떨어지고 자기 괴롭힘이 된다."}, {"label": "확증 편향", "desc": "좋아한다는 증거만 모으거나 무관심 증거만 모은다.", "fix": "\"좋아한다는 증거 3개, 안 좋아한다는 증거 3개\"를 나란히 적어보기. 균형 보면 진실에 가까워진다."}, {"label": "답답함", "desc": "직접 묻고 싶지만 부담될까 봐 못 한다.", "fix": "추측하는 시간이 묻는 부담보다 크다. \"솔직히 너랑 더 친해지고 싶어\" 정도 한 줄로 시작하기."}, {"label": "의심", "desc": "\"내가 좋아하니까 그렇게 보이는 거 아닐까\" 의심한다.", "fix": "의심은 정보가 부족하다는 신호. 자기 의심을 끝내려면 정보를 더 모으거나 직접 행동하는 수밖에 없다."}]}, {"num": 5, "title": "먼저 고백해야 할까 기다려야 할까", "lead": "타이밍보다 더 중요한 한 가지.", "story": "몇 주째 같은 생각이다. 지금 말해야 할까, 좀 더 알아봐야 할까. <em>고민의 무게가 점점 커진다.</em> 친구는 \"그냥 해\"라고 하고, 나는 \"아직 아니야\"라고 한다. 답을 못 내리는 사이 시간만 간다.", "body_html": "<p>고백 타이밍 고민에는 거의 항상 한 가지 함정이 있다. <strong>\"완벽한 타이밍\"이라는 환상</strong>이다. 완벽한 타이밍은 없다 — 지나고 나서야 \"그때가 맞았다\"고 알 수 있을 뿐이다.</p>\n<p>타이밍보다 중요한 건 \"지금 말하지 않으면 후회할까\"라는 질문이다. Yes면 말할 시점이고, No면 아직 아니다. 이 한 질문으로 좁히면 답이 명확해진다.</p>\n<blockquote>완벽한 타이밍은 없다. \"지금 말하지 않으면 후회할까\" 한 질문이면 충분하다.</blockquote>\n<p>더 중요한 건 거절 시나리오를 미리 준비해 두는 것이다. 막연한 거절 공포보다 \"거절당하면 다음 일주일을 이렇게 보낸다\"는 구체적 시나리오가 훨씬 다루기 쉽다.</p>\n<p><strong>말하지 않은 것의 비용은 시간이 갈수록 커진다.</strong> 미루는 동안 상대는 다른 사람과 시작할 수 있고, 관계는 정체된다. 결정을 늦추는 것 자체가 결정이라는 걸 인식해야 한다.</p>", "summary": ["완벽한 타이밍이라는 환상이 결정을 미루게 만든다", "\"후회할까\" 한 질문으로 답을 좁힐 수 있다", "말하지 않은 것의 비용은 시간이 갈수록 누적된다"], "ws": [{"label": "두려움", "desc": "거절당하면 그 사람을 다시 못 볼 것 같다.", "fix": "구체적 시나리오 한 번 적기 — 거절 후 일주일을 어떻게 보낼지. 막연한 공포가 구체적으로 작아진다."}, {"label": "과잉 시뮬레이션", "desc": "말하는 장면을 100번 머릿속에서 돌렸다.", "fix": "시뮬레이션이 많을수록 실전 부담이 커진다. 한 번 결심하고 실행 — 결과는 받아들이는 것."}, {"label": "체념", "desc": "\"안 할래\" 미리 포기하려 한다.", "fix": "체념은 결정이 아니라 회피다. 말하지 않은 비용도 시간이 지나면 동일하게 든다."}, {"label": "계산", "desc": "\"지금이 베스트인가\" 끝없이 따지고 있다.", "fix": "한 가지만 물어보기 — \"지금 말하지 않으면 후회할까\". Yes면 그게 신호."}]}, {"num": 6, "title": "관심 있는 척 없는 척 밀당이 피곤한 이유", "lead": "게임처럼 느껴지는 썸이 지속될 수 없는 구조.", "story": "답장을 1시간쯤 일부러 늦췄다. 너무 빨리 답하면 부담될까 봐. <em>근데 답장을 보내고 나서도 마음이 편치 않다.</em> 이 게임이 언제까지 계속되는 건지, 진짜 이 사람이랑 자연스럽게 지낼 수 있긴 한 건지.", "body_html": "<p>밀당은 두 가지 종류가 있다. <strong>의도적 전략</strong>으로서의 밀당과 <strong>회피형 행동</strong>으로서의 밀당. 전자는 짧은 시간 효과적일 수 있지만 오래 지속되면 둘 다 지친다. 후자는 자기 보호 메커니즘이라 빠져나오기 어렵다.</p>\n<p>밀당이 피곤한 이유는 <strong>진심을 숨기는 데 에너지가 들기 때문</strong>이다. \"이 답장 너무 빠른 거 아닐까\", \"이 표현 너무 적극적인가\" 매 순간 자기 검열한다. 검열의 누적이 피로가 된다.</p>\n<blockquote>밀당은 진심을 숨기는 데 에너지가 든다. 그 에너지의 누적이 피로의 정체다.</blockquote>\n<p>더 큰 문제는 <strong>상대도 똑같이 피곤하다</strong>는 것이다. 양쪽이 다 진심을 숨기면 관계 자체가 진전 없이 정체된다. 한쪽이 먼저 진심을 보이지 않으면 평생 밀당으로 끝난다.</p>\n<p>밀당을 그만두는 게 무모해 보이지만 실은 가장 효율적이다. 진심을 한 번 보이면 두 가지 중 하나가 일어난다 — 관계가 다음 단계로 가거나, 아니면 명확히 끝난다. <em>어느 쪽이든 정체보다 낫다.</em></p>", "summary": ["밀당은 의도적 전략과 회피형 행동 두 가지가 있다", "진심을 숨기는 데 드는 에너지가 누적 피로의 원인이다", "먼저 진심을 보이는 것이 정체에서 벗어나는 가장 효율적인 방법이다"], "ws": [{"label": "피로", "desc": "관심 있는 척 없는 척이 끝이 없다.", "fix": "한 번만 솔직해보기 — 한 메시지에서 평소보다 0.5도 더 따뜻하게. 작은 변화가 게임의 균형을 깬다."}, {"label": "전략 의존", "desc": "\"이렇게 해야 더 끌릴 거야\" 매번 계산한다.", "fix": "전략은 단기 효과는 있지만 지속 가능하지 않다. 결국 진짜 관계로 가려면 전략을 내려놔야 하는 시점이 온다."}, {"label": "상호 회피", "desc": "\"그 사람도 나처럼 일부러 늦게 답하는 거 같다.\"", "fix": "양쪽이 다 전략 모드면 관계는 멈춘다. 한쪽이 진심을 보이지 않으면 평생 밀당이다."}, {"label": "자기 보호", "desc": "진심 보이면 약점 잡힐 것 같다.", "fix": "진심을 보이는 게 약점이 아니라 단계 진전의 조건이다. 약점 노출이 두려우면 관계도 거기서 멈춘다."}]}, {"num": 7, "title": "친한 사이에서 썸으로 넘어갈 때 생기는 일", "lead": "관계가 달라지는 경계선을 어떻게 넘는가.", "story": "오랫동안 친구였다. 어느 순간부터 다르게 보이기 시작했다. <em>친구가 아닌 무엇으로.</em> 근데 막상 행동을 바꾸면 지금 관계가 망가질 것 같다. 친구도 잃고 연인도 못 되는 가장 안 좋은 시나리오가 머리에 자꾸 떠오른다.", "body_html": "<p>친구에서 썸으로 넘어가는 어려움은 <strong>손실 회피</strong>라는 심리 구조 때문이다. 사람은 새로운 것을 얻는 것보다 기존의 것을 잃는 것에 약 두 배 더 민감하다. 친구라는 안전한 관계를 잃을 두려움이 새로운 관계의 가능성을 차단한다.</p>\n<p>그래서 친구는 친구로, 관심은 혼자만의 감정으로 — 이렇게 안전한 위치에 머무른다. 문제는 <strong>그 위치가 점점 무거워진다</strong>는 것이다. 매일 \"말할까 말까\"를 고민하면서 친구 관계도 예전 같지 않아진다.</p>\n<blockquote>친구를 잃을까 봐 머무는 시간이 길어질수록, 이미 친구도 예전 같지 않다.</blockquote>\n<p>넘어가는 방법은 큰 결심이 아니라 <strong>작은 신호의 누적</strong>이다. 어느 날 갑자기 \"좋아한다\"고 말하는 것보다, 평소 관계에서 0.5도씩 다르게 표현해 본다 — 더 자주 연락하거나, 더 오래 만나거나, 다른 사람보다 더 챙겨주거나.</p>\n<p>신호를 받아들이는지 거부하는지 상대도 점차 알아챈다. 받아들이면 관계가 자연스럽게 다음 단계로 간다. 거부하면 \"애초에 그런 의도였다\"고 부담 없이 거둘 수 있다. <em>점진적 변화는 큰 도약보다 양쪽에 부담이 작다.</em></p>", "summary": ["손실 회피 심리가 친구 → 썸 전환을 막는다", "머무는 위치가 안전해 보여도 점점 무거워진다", "큰 결심보다 작은 신호의 누적이 자연스럽다"], "ws": [{"label": "손실 두려움", "desc": "\"친구 사이도 잃을까봐\" 아무것도 못 한다.", "fix": "머무는 비용을 계산해 보기 — 6개월 더 이대로 갈 때 친구 관계가 더 좋아질까. 아니면 거리만 멀어질까."}, {"label": "과대 결심", "desc": "\"고백 한 번에 모든 게 결정된다\" 부담이 크다.", "fix": "작은 신호 1개부터. 평소보다 한 번 더 챙기는 정도. 큰 도약 대신 점진적 변화로."}, {"label": "관계 정체", "desc": "오랫동안 친구로 정체된 채 시간만 간다.", "fix": "\"이대로 1년 더 가도 괜찮나\" 자문하기. No면 그게 행동의 신호."}, {"label": "자기 신뢰 부족", "desc": "\"내가 표현하면 부담될 것이다\" 미리 단정한다.", "fix": "추측은 정확도가 낮다. 작은 표현으로 검증하기 — 부담이면 거두면 되고, 환영이면 다음 단계로."}]}, {"num": 8, "title": "그 사람과 있을 때만 유독 예민해지는 이유", "lead": "감정의 날이 선다는 것이 의미하는 것.", "story": "평소엔 무던한 편이다. 친구들 사이에선 \"덤덤한 사람\"이라는 평가다. <em>근데 그 사람 앞에선 다르다.</em> 사소한 말 한마디에 마음이 쿵 떨어지고, 평소엔 흘려들었을 표정 변화에 종일 신경 쓴다.", "body_html": "<p>좋아하면 뇌가 그 사람의 자극에 더 민감하게 반응하도록 세팅된다. 평소엔 무시되던 미세한 신호(목소리 톤, 잠깐의 침묵, 표정의 변화)가 모두 의식 위로 올라온다.</p>\n<p>이걸 <strong>감정 민감도의 상승</strong>이라고 한다. 좋은 자극은 더 강하게 좋게, 나쁜 자극은 더 강하게 나쁘게 느껴진다. 같은 행동이 친구가 했으면 무심코 지나갔겠지만 그 사람이 하면 의미를 부여한다.</p>\n<blockquote>예민해지는 건 약함이 아니다. 좋아하는 강도의 신호다. 다만 그 강도가 일상을 무너뜨릴 만큼이면 조정이 필요하다.</blockquote>\n<p>민감해지는 것 자체는 정상이고 필요한 반응이다. 문제는 <strong>민감도가 너무 높아져 일상이 흔들릴 때</strong>다. 일이 손에 안 잡히고, 다른 관계가 흐려지고, 잠이 안 온다면 조정이 필요하다.</p>\n<p>조정 방법은 \"민감도를 낮추기\"가 아니라 \"민감도를 그 사람 이외의 영역으로 분산\"이다. 다른 관계·취미·일에 의도적으로 시간을 쏟으면 한 사람에 대한 비중이 자연스럽게 줄어든다.</p>", "summary": ["좋아하면 그 사람에 대한 감정 민감도가 상승한다", "같은 자극이 친구의 행동보다 훨씬 크게 느껴진다", "민감도를 낮추기 어렵다면 다른 영역으로 분산하는 게 답이다"], "ws": [{"label": "과민함", "desc": "그 사람의 사소한 행동에 종일 휘둘린다.", "fix": "하루 1시간 의도적으로 다른 일에 몰입하기. 휘둘리는 시간을 줄이는 것 자체가 회복 연습이다."}, {"label": "과해석", "desc": "말 한마디·표정 하나에 큰 의미를 부여한다.", "fix": "\"이거 친구가 했어도 의미 부여했을까\" 한 번 묻기. No면 내가 의미를 덧붙이고 있는 것."}, {"label": "일상 와해", "desc": "일·다른 관계가 흐려지고 있다.", "fix": "한 사람에 대한 시간 점유율이 너무 높다는 신호. 시간을 의도적으로 다른 영역에 분배하기."}, {"label": "자기 비난", "desc": "\"왜 이렇게 예민하지\" 자책한다.", "fix": "예민함은 좋아함의 강도다. 결함이 아니라 신호. 다만 강도 조절은 가능하다."}]}, {"num": 9, "title": "카톡 문자체 하나에 해석이 달라지는 이유", "lead": "텍스트에서 감정을 읽으려 할 때 생기는 왜곡.", "story": "카톡이 왔다. \"응 알겠어.\" <em>마침표 하나가 마음에 걸린다.</em> 어제는 \"응 알겠어~\"였는데. 답장 보내고도 종일 그 마침표가 머리에서 안 나간다. \"화났나, 그냥 바쁜가, 마음이 식었나.\"", "body_html": "<p>텍스트는 정보의 70%가 빠진 매체다. 표정, 목소리 톤, 호흡, 시선 — 면대면 소통에서 의미를 만드는 거의 모든 것이 텍스트에선 사라진다. 남은 30%로 의미를 재구성해야 한다.</p>\n<p>이때 뇌는 빠진 70%를 자동으로 채워 넣는다. <strong>내 감정 상태가 그 빈 자리를 채운다.</strong> 불안하면 차갑게 읽히고, 들떠 있으면 따뜻하게 읽힌다. 같은 메시지가 내 상태에 따라 정반대로 해석된다.</p>\n<blockquote>텍스트는 정보의 70%가 빠진 매체다. 그 빈자리를 내 감정이 채운다 — 그래서 매번 해석이 달라진다.</blockquote>\n<p>마침표 하나, 이모지 유무, 답장 속도 — 이 모든 게 그날 그 사람의 컨디션·습관·맥락 모두에 영향을 받는다. <em>한 가지 신호에서 한 가지 결론을 끌어내는 건 거의 항상 틀린다.</em></p>\n<p>정확한 해석을 원한다면 <strong>한 메시지가 아니라 평소 패턴</strong>을 봐야 한다. 그 사람이 평소 어떻게 메시지를 보내는가. 평소와 다른가, 그냥 그 사람의 평소 모습인가. 패턴이 기준이 되어야 한다.</p>", "summary": ["텍스트는 면대면 정보의 30%만 전달한다", "빠진 70%는 내 감정 상태가 채워 넣는다", "한 메시지가 아니라 평소 패턴을 기준으로 봐야 정확하다"], "ws": [{"label": "과민", "desc": "문장체·마침표·이모지 하나에 의미를 부여한다.", "fix": "한 메시지에서 한 결론 내지 않기. 의심이 들면 24시간 기다린 후 다시 읽어보기 — 같은 메시지가 다르게 보일 것이다."}, {"label": "투영", "desc": "내가 그 톤으로 보낼 땐 어떤 의도였는지를 상대에게 덮어쓴다.", "fix": "\"상대의 평소 패턴\"이 기준. 내 패턴을 상대에게 덮어쓰지 않기."}, {"label": "과도한 분석", "desc": "같은 메시지를 10번째 다시 읽고 있다.", "fix": "5번째 읽기에서 새 정보 없으면 그만. 그 이상은 자기 괴롭힘."}, {"label": "확인 충동", "desc": "\"이거 무슨 뜻이야?\" 묻고 싶다.", "fix": "직접 묻는 게 답이지만, 진짜 묻고 싶은 건 \"나 좋아해?\"일 가능성이 높다. 진짜 질문을 인식하기."}]}, {"num": 10, "title": "단둘이 만나자는 말을 어떻게 해야 할까", "lead": "자연스럽게 만들 수 있는 상황 설계법.", "story": "단체로 만난 적은 많다. <em>그런데 둘만 만난 적은 한 번도 없다.</em> \"우리 둘이 만나자\"는 직접적인 말이 너무 크게 느껴진다. 어떻게 자연스럽게 만들 수 있을지 머릿속에서 시뮬레이션만 돌리고 있다.", "body_html": "<p>단둘이 만나자고 직접 말하는 것이 큰 부담인 이유는 <strong>\"의도가 너무 명확하다\"</strong> 는 점이다. 명확한 의도는 거절 가능성도 높이고 받아들임의 무게도 키운다. 양쪽 다 부담이 된다.</p>\n<p>자연스러운 만남은 <strong>공통 관심사나 이유를 매개로</strong> 만들어진다. \"그 영화 보고 싶다고 했지, 나도 보고 싶었어\", \"카페 추천받고 싶어\", \"공부할 곳 같이 갈래?\" — 이유가 있으면 의도가 분산된다.</p>\n<blockquote>직접적인 의도는 양쪽에 부담을 만든다. 이유와 매개를 만들면 만남이 자연스럽게 따라온다.</blockquote>\n<p><strong>시간은 짧게, 부담은 작게</strong> 설계하는 게 첫 만남의 핵심이다. 처음부터 저녁 식사 같은 긴 만남보다 커피 한 잔, 영화 한 편 같은 짧은 단위로 시작하면 양쪽 부담이 적다.</p>\n<p>거절을 두려워해서 만남 자체를 안 만들면 관계는 정체된다. <strong>\"바쁘다\"는 거절은 거절이 아니라 다음 기회의 신호</strong>일 수 있다. 한 번 거절됐다고 영원히 거절이라 단정하지 않기.</p>", "summary": ["직접적인 만남 요청은 의도가 명확해서 부담이 크다", "공통 관심사·이유를 매개로 만들면 자연스럽다", "시간 짧게·부담 작게 첫 만남을 설계하라"], "ws": [{"label": "과대 의도", "desc": "\"단둘이 만나자\"는 말이 너무 무겁게 느껴진다.", "fix": "이유를 만들기 — 영화, 카페, 공부, 산책. 이유가 있으면 의도가 분산된다."}, {"label": "완벽주의", "desc": "\"한 번에 OK 받을 멘트\"를 찾고 있다.", "fix": "한 번에 완벽한 멘트는 없다. 평범하게 시작해도 OK. 거절되면 다음에 다시."}, {"label": "단정", "desc": "\"거절당하면 끝\"이라고 미리 결론짓는다.", "fix": "\"바쁘다\"는 거절은 다음 기회 신호일 수 있다. 한 번 거절을 영원한 거절로 해석하지 않기."}, {"label": "지연", "desc": "말해야지 말해야지 하면서 미루고 있다.", "fix": "미루는 만큼 부담은 커진다. 오늘 오후 안에 한 줄 보내기 — 정해두고 실행하기."}]}, {"num": 11, "title": "썸이 너무 오래되면 생기는 문제들", "lead": "지금 이 관계가 앞으로 나아가고 있는지 판단하는 법.", "story": "석 달째 같은 패턴이다. 만나면 좋고 카톡도 자주 한다. <em>근데 연인은 아니다.</em> \"이게 뭐지\" 친구한테 물으면 \"썸이지\"라고 한다. 근데 \"썸이 이렇게 오래갈 수도 있나\"가 진짜 질문이다.", "body_html": "<p>썸이 오래 지속되면 \"안정\"이 아니라 \"정체\"가 된다. 진전이 없는 관계는 시간이 갈수록 양쪽 에너지를 갉아먹는다. <strong>편안함처럼 보이는 정체는 실은 누군가의 망설임이다.</strong></p>\n<p>오래된 썸의 진짜 문제는 \"이 사람을 좋아하는지 헷갈리기 시작한다\"는 점이다. 처음의 설렘은 가라앉고, 새로운 진전이 없으니 감정 자체에 대한 확신도 흐려진다.</p>\n<blockquote>편안함처럼 보이는 정체는 실은 누군가의 망설임이다.</blockquote>\n<p>한 가지 기준이 도움이 된다. <strong>\"이대로 6개월 더 지나도 괜찮은가\"</strong> 자문해 보기. 답이 No면 행동이 필요한 시점이다. Yes면 정말로 편안한 관계일 수 있다 — 두 가지를 구별해야 한다.</p>\n<p>행동의 방법은 두 가지뿐이다. <strong>직접 다음 단계를 제안하거나, 거리를 두거나.</strong> 어느 쪽이든 결정이고, 결정 없는 정체보다 낫다. 안 결정하면 결국 상대가 결정한다.</p>", "summary": ["진전 없는 썸은 정체이고 점차 양쪽 에너지를 갉아먹는다", "\"이대로 6개월 더?\" 자문이 결정의 기준이 된다", "행동은 두 가지 — 다음 단계 제안 또는 거리 두기"], "ws": [{"label": "정체감", "desc": "관계가 앞으로 안 나가는 게 답답하다.", "fix": "\"이대로 6개월 더 괜찮나\" 자문. No면 행동의 신호."}, {"label": "막연한 기대", "desc": "\"언젠가는 시작될 거야\" 막연히 믿고 있다.", "fix": "근거 없는 기대는 시간만 잡아먹는다. 기대의 근거를 한 줄로 적어보기 — 없으면 기대를 줄여야 한다."}, {"label": "포기 거부", "desc": "\"끝낼 자신은 없어\" 정리도 못 한다.", "fix": "결정의 부재는 결정 시점만 늦출 뿐이다. 안 끝내면 상대가 끝낸다."}, {"label": "판단 마비", "desc": "\"굳이 지금 말해야 하나\" 매번 미룬다.", "fix": "미루기의 비용도 매일 쌓인다. 한 달 더 미루면 그만큼 손해."}]}, {"num": 12, "title": "거절당하는 게 두려워서 고백을 못 할 때", "lead": "거절의 공포보다 더 무서운 것.", "story": "두 달째 같은 상태다. 만나면 좋고 카톡도 한다. <em>말 안 한 지 두 달이다.</em> 고백하는 순간 다 망칠 것 같아서. 지금 이대로가 안전하다고 매일 자신을 설득한다. 그러는 사이 시간만 간다.", "body_html": "<p>거절 공포는 흔히 \"거절당하면 그 사람을 잃는다\"는 두려움으로 표현되지만, 진짜 두려움은 <strong>\"내가 충분히 좋지 않다는 사실을 확인하는 것\"</strong> 이다. 자존감의 직접 노출이 무섭다.</p>\n<p>그래서 \"안전\"이라는 이름으로 정체에 머무른다. 말하지 않으면 거절도 없고 거절도 없으면 자존감도 안전하다. <em>문제는 그 \"안전\"의 비용이다.</em></p>\n<blockquote>거절은 며칠이면 가라앉는다. 말하지 않은 후회는 평생 간다.</blockquote>\n<p><strong>말하지 않은 비용은 시간이 갈수록 누적된다.</strong> 미루는 동안 상대는 다른 사람과 시작할 수 있다. 관계는 정체된 채 늙어간다. 그리고 무엇보다 \"내가 행동하지 못한 사람이라는 자기 인식\"이 굳어진다.</p>\n<p>거절이 두려운 게 아니라 <strong>\"평생 후회로 남는 것\"</strong> 이 더 무서워야 정상이다. 두려움의 무게를 바꿔야 행동이 가능해진다. 거절은 며칠이면 가라앉지만 후회는 평생 간다.</p>", "summary": ["거절 공포의 진짜 정체는 자존감 노출의 두려움이다", "\"안전\"이라는 이름의 정체에는 매일의 누적 비용이 있다", "거절보다 후회가 더 무거워야 행동이 가능하다"], "ws": [{"label": "자존감 노출", "desc": "\"거절당하면 내가 부족하다는 게 증명될 것 같다.\"", "fix": "거절은 호불호의 결과지 가치 평가가 아니다. 그 사람과 안 맞을 수 있어도 내 가치는 그대로다."}, {"label": "과대평가", "desc": "\"고백 한 번에 모든 게 끝난다\"고 결과를 너무 크게 본다.", "fix": "거절은 관계의 끝이 아니라 단계의 전환일 수 있다. 끝낼지는 그 다음에 내가 결정하는 것."}, {"label": "지연 비용", "desc": "\"좀 더 알아보고\" 미루는 시간이 길어진다.", "fix": "미루는 동안 상대는 다른 사람과 시작할 수 있다. 미루기의 비용을 인식하기."}, {"label": "자기 의심", "desc": "\"내가 좋아할 자격이 있나\" 발목 잡힌다.", "fix": "자격은 없다. 그냥 표현하는 것뿐. 자격 논리에 갇히면 평생 못 한다."}]}, {"num": 13, "title": "그 사람이 나를 어떻게 생각하는지 물어봐도 될까", "lead": "직접 물어보는 것이 가능한 상황과 아닌 상황.", "story": "몇 주째 같은 질문을 자기 안에서만 돌리고 있다. <em>\"이 사람이 나를 어떻게 생각할까.\"</em> 물어보고 싶지만 부담이 될 것 같고, 안 물어보면 추측만 계속된다. 답이 안 나오는 질문을 계속 던지는 게 더 피곤하다.", "body_html": "<p>직접 묻는 것의 부담은 \"단정\"이 일어난다는 점이다. 묻는 순간 관계가 \"애매한 친밀함\"에서 \"명시된 관계\"로 바뀐다. 양쪽 다 그 변화가 부담이다.</p>\n<p>그래서 \"물어봐도 되나\"의 기준은 <strong>\"애매한 채로 두는 비용 vs 명확하게 만드는 부담\"</strong> 의 비교다. 애매한 채로 계속 추측하는 시간이 묻는 부담보다 클 때, 그때가 묻는 시점이다.</p>\n<blockquote>\"애매한 채로 두는 비용\"이 \"명확하게 만드는 부담\"보다 커진 순간이 묻는 시점이다.</blockquote>\n<p>묻는 방식도 중요하다. <strong>\"나 좋아해?\"</strong> 같은 직접적 질문은 부담이 크지만, <strong>\"우리 이 관계 뭐 같아?\"</strong> 같은 개방적 질문은 부담이 작다. 답을 강요하지 않고 함께 정의하는 톤이다.</p>\n<p>타이밍은 \"감정이 평온한 시간\"이 좋다. 만남 직후나 갈등 후엔 답이 왜곡된다. 평범한 시간에 가볍게, 부담 없이 시작하면 답도 자연스럽다.</p>", "summary": ["직접 묻는 건 관계를 \"명시된 관계\"로 바꾸는 단정이다", "애매함의 비용과 묻기의 부담을 비교해서 결정하라", "개방적 톤과 평온한 타이밍이 답을 더 정직하게 만든다"], "ws": [{"label": "추측 의존", "desc": "하루 종일 그 사람 마음을 추측하고 있다.", "fix": "추측의 정확도는 낮다. 5번째 추측에서 새 정보 없으면 그만, 직접 묻거나 시간이 필요."}, {"label": "과대 부담", "desc": "\"물어보면 부담될 거야\" 미리 단정한다.", "fix": "부담은 묻는 방식에 달렸다. 개방적 톤·평온한 타이밍이면 부담이 작아진다."}, {"label": "답답함", "desc": "안 물어보고 추측만 하니 진전이 없다.", "fix": "\"애매함 vs 부담\" 비교 — 애매함이 더 무거우면 물어볼 때다."}, {"label": "두려움", "desc": "답이 \"아니야\"일 게 두렵다.", "fix": "답을 모르는 채 추측하는 게 더 무겁다. 명확한 답은 다음 단계의 기준이 된다."}]}, {"num": 14, "title": "자꾸 비교하게 되는 전 사람의 그림자", "lead": "새로운 관계에 과거가 끼어드는 이유.", "story": "새로운 사람을 만났다. 좋다. <em>근데 자꾸 전 사람과 비교하게 된다.</em> \"전 사람은 이럴 때 이랬는데\", \"전 사람은 이런 말은 안 했는데.\" 의식적으로 안 하려 해도 머릿속에서 비교가 멈추지 않는다.", "body_html": "<p>전 관계의 잔재가 새 관계에 끼어드는 이유는 <strong>뇌가 익숙한 패턴을 기준으로 새것을 평가하기 때문</strong>이다. 전 사람의 행동 패턴이 \"정상\"으로 인코딩되어 있어서, 다른 행동은 자동으로 \"비정상\"으로 비춰진다.</p>\n<p>비교 자체는 자연스러운 과정이다. 문제는 <strong>비교의 결과가 거의 항상 \"전 사람이 더 나았다\"로 끝난다</strong>는 것이다. 이건 전 사람이 실제로 나아서가 아니라, 끝난 관계의 기억은 좋은 부분만 정제되어 남기 때문이다.</p>\n<blockquote>끝난 관계는 좋은 부분만 또렷이 남는다. 비교는 항상 새 관계에 불리하게 작동한다.</blockquote>\n<p>이걸 <strong>장밋빛 회상(rosy retrospection)</strong> 이라고 한다. 끝난 관계의 나쁜 부분은 흐려지고 좋은 부분만 또렷이 남는다. 그래서 새 관계는 항상 불리한 비교에 놓인다.</p>\n<p><strong>해결책은 비교를 멈추기가 아니라 비교의 대칭을 맞추는 것</strong>이다. 전 관계의 좋은 점만 떠올랐다면 의식적으로 나쁜 점도 같이 떠올리기. 양쪽 면을 다 봐야 진실에 가까워진다.</p>", "summary": ["뇌는 익숙한 패턴(전 관계)을 정상의 기준으로 삼는다", "장밋빛 회상이 끝난 관계의 좋은 부분만 정제해서 남긴다", "비교를 멈추기보다 비교의 대칭을 맞추는 게 현실적이다"], "ws": [{"label": "비교 강박", "desc": "새 사람을 만나도 머릿속에 전 사람이 끼어든다.", "fix": "비교가 떠오르면 의식적으로 전 관계의 나쁜 점도 같이 떠올리기. 대칭을 맞추면 환상이 줄어든다."}, {"label": "이상화", "desc": "\"전 사람은 이런 면이 좋았어\"만 떠오른다.", "fix": "이상화는 시간이 만든 왜곡이다. 그 사람이 정말 그렇게 좋았다면 왜 끝났는지 한 번 정직하게 적어보기."}, {"label": "새 관계 평가절하", "desc": "새 사람의 좋은 점이 잘 안 보인다.", "fix": "새 사람만 별도로 평가하기 — 비교 없이. 그 사람의 좋은 점 3개를 따로 적어보면 시야가 회복된다."}, {"label": "미련", "desc": "\"그 사람이 그리워서 새 사람이 안 보인다.\"", "fix": "미련은 정리가 안 끝났다는 신호. 새 관계 시작 전에 전 관계와의 클로저가 먼저 필요하다."}]}, {"num": 15, "title": "좋아하는 감정을 숨기는 게 가능한가", "lead": "감추려 할수록 더 티나는 이유.", "story": "아무한테도 말 안 했다. <em>혼자만 알고 혼자만 신경 쓴다.</em> 그런데 그 사람 이름이 나오면 살짝 떨리고 시선이 흔들린다. \"티 안 나게\" 하려는 노력이 오히려 티를 만드는 것 같다.", "body_html": "<p>감정을 숨기는 데는 비용이 든다. 표정 관리, 말투 통제, 시선 처리 — 의식적으로 자기를 제어하는 데 에너지가 들어간다. <strong>이 \"제어의 흔적\"이 역설적으로 감정을 더 드러낸다.</strong></p>\n<p>평소와 다른 어색함, 불필요한 자연스러움, 너무 무심한 척하는 태도 — 모두 \"숨기고 있다\"는 신호로 읽힐 수 있다. 잘 숨길수록 더 어색해지는 역설이 여기서 온다.</p>\n<blockquote>잘 숨기려는 노력이 가장 큰 신호다. 감정 자체보다 감정을 숨기는 비용이 더 크다.</blockquote>\n<p><strong>감정 자체보다 그 감정을 숨기려는 노력이 더 큰 비용</strong>을 만든다. 한 사람에게도 솔직하게 말하지 못하면 그 감정은 머릿속에서만 증폭된다. 출구가 없으면 압력만 커진다.</p>\n<p>한 사람에게라도 솔직히 말하면 압력의 절반이 빠진다. 친한 친구에게 \"나 요즘 그 사람이 신경 쓰여\" 한 줄만 해도 다르다. <em>감정은 표현될 때 자연스럽게 다뤄진다.</em></p>", "summary": ["감정을 숨기는 데는 의식적 제어의 에너지가 든다", "제어의 흔적이 역설적으로 감정을 더 드러낸다", "한 사람에게라도 표현하면 압력이 절반으로 줄어든다"], "ws": [{"label": "은폐 비용", "desc": "숨기는 데 에너지가 너무 많이 든다.", "fix": "한 사람에게라도 솔직히 — 친한 친구 한 명이면 충분하다. 압력이 절반으로 준다."}, {"label": "과도한 자기 검열", "desc": "\"티 나면 어떡하지\" 매 순간 검열한다.", "fix": "대부분 사람들은 다른 사람의 감정을 잘 못 읽는다. 내가 의식하는 만큼 상대는 의식하지 않는다."}, {"label": "억압의 누출", "desc": "숨기려 할수록 어색함이 더 드러난다.", "fix": "완벽한 은폐는 불가능하다. 일부러 자연스럽게 보이려 할수록 부자연스러워진다."}, {"label": "관계 마비", "desc": "솔직하지 못한 관계는 진전이 없다.", "fix": "아무것도 표현하지 않으면 아무것도 변하지 않는다. 작은 신호 하나가 시작."}]}, {"num": 16, "title": "주변에 그 사람 얘기를 자꾸 하게 될 때", "lead": "언급의 빈도가 말해주는 것들.", "story": "친구가 \"너 요즘 그 사람 얘기 진짜 많이 한다\"고 했다. <em>나도 모르고 있었다.</em> 매번 다른 주제로 시작하는데 어느새 그 사람 얘기로 흘러간다. 의식하기 전까진 내가 그러는지도 몰랐다.", "body_html": "<p>어떤 대상이 머릿속 \"점유율\"이 높아지면 자연스럽게 입 밖으로 흘러나온다. 의식적으로 말하려는 게 아니라 <strong>뇌가 그 주제를 \"활성화 상태\"로 두고 있어서 다른 주제로 가다가도 다시 끌려간다.</strong></p>\n<p>이 현상은 좋아하는 감정의 강도를 보여주는 신호다. 누군가가 머릿속 점유율의 상당 부분을 차지하고 있다는 것 — 그 자체가 \"좋아한다\"의 정의에 가깝다.</p>\n<blockquote>언급의 빈도는 마음의 점유율이다. 입에서 자꾸 나온다는 건 머릿속 비중이 그만큼 크다는 신호.</blockquote>\n<p><strong>자기 인식 측면에서는 좋은 신호다.</strong> 친구가 알아챘다면 내 감정이 그만큼 명확하다는 뜻이고, 그건 다음 행동(고백, 만남 제안 등)을 결정하는 데이터가 된다. 모호함보다 명확함이 결정을 쉽게 만든다.</p>\n<p><strong>리스크는 \"공유의 과잉\"</strong> 이다. 너무 많이 말하면 친구도 지치고, 그 사람과의 관계가 아직 시작되기 전인데 모든 사람이 알게 된다. 적당히 분산해서 표현하는 게 좋다.</p>", "summary": ["의식하지 않아도 머릿속 점유율이 높으면 입으로 흘러나온다", "이건 좋아함의 강도를 명확히 보여주는 자기 인식 신호다", "공유의 과잉은 친구 관계와 본 관계 양쪽에 부담이다"], "ws": [{"label": "자기 인식", "desc": "\"내가 이렇게 많이 말하는 줄 몰랐다.\"", "fix": "이 자각이 자체로 데이터. 감정이 명확해졌다는 신호이고, 다음 행동의 기준이 된다."}, {"label": "공유 과잉", "desc": "친구들이 지쳐 보인다.", "fix": "한 명에게만 깊이 — 친한 친구 하나로 압력 해소는 충분하다. 여러 명에게 반복하면 부담이 분산되지 않는다."}, {"label": "소문 리스크", "desc": "아직 시작 안 한 관계인데 모두가 알게 됐다.", "fix": "말하는 범위를 좁히기. 시작도 안 한 관계의 정보가 너무 멀리 가면 그 사람에게 부담이 갈 수 있다."}, {"label": "감정 인플레", "desc": "말할수록 감정이 더 커진다.", "fix": "말은 감정을 강화한다. 말하는 시간만큼 다른 일에 쓰는 시간도 만들기 — 균형이 필요하다."}]}, {"num": 17, "title": "그 사람의 다른 이성 친구가 신경 쓰일 때", "lead": "질투가 나쁜 감정이 아닌 이유와 다뤄야 하는 방식.", "story": "인스타에서 그 사람이 다른 사람과 찍은 사진을 봤다. <em>친구라고 했는데 너무 가까워 보인다.</em> \"왜 나한테는 안 한 얘기를 저 사람과는 하지\" 그날 밤 잠이 안 왔다.", "body_html": "<p>질투는 \"내가 이 관계를 중요하게 여긴다\"는 신호다. 무관심하면 질투가 안 난다. 그래서 질투 자체는 정상이고 의미 있는 감정이다. <strong>문제는 질투를 어떻게 다루는가</strong>이다.</p>\n<p>잘못된 처리는 두 가지다. 첫째, <strong>숨기고 혼자 갉아먹기</strong>. 표현하지 않으면 머릿속에서 시나리오만 커지고 관계는 모르는 사이 어색해진다. 둘째, <strong>추궁이나 통제 시도</strong>. 상대를 의심으로 몰아붙이면 관계 자체가 망가진다.</p>\n<blockquote>질투는 정상이다. 문제는 질투를 숨기거나 추궁으로 표출할 때 생긴다.</blockquote>\n<p>건강한 처리는 \"질투를 정보로 인식\"하는 것이다. <strong>\"이게 신경 쓰인다\"는 사실 자체를 인정</strong>하고, 그 다음에 \"내가 무엇을 확인하고 싶은가\"를 찾는다. 사실 확인인지, 관계 안정감인지, 자기 가치 확인인지 — 그게 다음 행동을 결정한다.</p>\n<p>표현 방식은 추궁이 아니라 호기심의 톤이다. \"그 사람 누구야? 친해 보이더라\" 정도로 가볍게. 강요나 의심을 담지 않으면 상대도 자연스럽게 답한다.</p>", "summary": ["질투는 무관심이 아닌 관심의 신호다", "숨기기·추궁 둘 다 잘못된 처리다", "\"이게 신경 쓰인다\"는 사실을 정보로 인식하고 호기심의 톤으로 표현하기"], "ws": [{"label": "질투", "desc": "그 사람의 다른 관계가 신경 쓰인다.", "fix": "정상이고 자연스러운 감정. 다만 행동으로 옮길 때 신중하기 — 추궁이 아니라 호기심의 톤으로."}, {"label": "비교", "desc": "그 친구와 나를 비교하고 있다.", "fix": "비교의 결과는 항상 나에게 불리하게 나온다. 보이는 것만 비교하면 항상 진다. 비교를 멈추는 것 자체가 자존감 회복이다."}, {"label": "탐정 모드", "desc": "SNS·태그·댓글·좋아요 다 살피고 있다.", "fix": "정보가 많아질수록 해석할 게 많아진다. 24시간만이라도 검색·추적 멈추기."}, {"label": "통제 충동", "desc": "\"누구야 그 사람\" 추궁하고 싶다.", "fix": "추궁은 관계를 망친다. 가볍게 묻기 — \"그 사람 누구야? 친해 보이더라\" 정도면 충분하다."}]}, {"num": 18, "title": "혼자 좋아하는 게 맞는 건지 의심이 들 때", "lead": "짝사랑을 계속해야 할지 판단하는 기준.", "story": "혼자 좋아한 지 1년이 넘었다. 진전은 없다. <em>가끔 \"이게 진짜 사랑인가, 그냥 익숙해진 건가\"</em> 의심이 들기 시작한다. 그만둬야 할 것 같으면서도 막상 그만두려니 더 큰 공백이 두렵다.", "body_html": "<p>오래된 짝사랑의 핵심 문제는 <strong>\"감정이 진짜 그 사람을 향한 건지, 그 익숙한 상태를 향한 건지\"</strong> 구별이 어려워진다는 점이다. 처음의 설렘은 가라앉고, 남은 건 \"이 사람을 좋아한다는 정체성\"이 된다.</p>\n<p>이걸 구별하는 한 가지 질문이 있다. <strong>\"이 사람이 내일 다른 도시로 떠난다면\"</strong> 상상해 보기. 정말 마음이 무너지는지, 아니면 \"그 빈자리\"가 무서운지. 답이 후자라면 좋아하는 게 아니라 익숙해진 것이다.</p>\n<blockquote>짝사랑은 끝내는 게 아니라 줄여가는 것이다. 점유율이 줄면 자연스럽게 거리가 생긴다.</blockquote>\n<p>또 다른 기준은 <strong>시간의 비용</strong>이다. 1년, 2년 짝사랑하는 동안 다른 사람을 만날 기회는 빠르게 줄어든다. 짝사랑의 \"기다림\"이 사실은 \"새로운 가능성을 닫는 행위\"가 된다.</p>\n<p>그만두는 게 큰 결심처럼 느껴지지만, <strong>사실 짝사랑은 \"끝낸다\"가 아니라 \"줄여간다\"의 과정</strong>이다. 갑자기 그만두기보다 그 사람에 대한 시간 점유율을 의도적으로 낮추는 것 — 하루 한 시간 다른 일에 쓰기, 다른 만남에 시간 내기.</p>", "summary": ["오래된 짝사랑은 감정이 사람보다 상태를 향할 수 있다", "\"그 사람이 내일 떠난다면\" 질문이 진실을 보여준다", "그만둠은 결단이 아니라 점유율을 줄이는 과정이다"], "ws": [{"label": "익숙함의 함정", "desc": "\"이게 진짜 좋아하는 건지 익숙한 건지 모르겠다.\"", "fix": "\"그 사람이 내일 떠난다면\" 상상하기. 마음이 무너지면 좋아하는 것, 빈자리가 두려우면 익숙해진 것."}, {"label": "시간 비용", "desc": "\"1년이 넘었는데 더 기다려도 될까.\"", "fix": "기다림은 새로운 가능성을 닫는 행위다. 이미 들인 시간이 아까워 더 들이면 손실만 커진다."}, {"label": "정체성화", "desc": "\"이 사람을 좋아한다\"가 내 정체성이 됐다.", "fix": "정체성 의존은 감정이 아니라 자아 보호. 그 정체성을 내려놓아도 내가 무너지지 않는다는 걸 직접 확인하기."}, {"label": "공백 두려움", "desc": "\"그만두면 무슨 의미가 남지\" 두렵다.", "fix": "공백은 새로운 가능성의 자리다. 한꺼번에 비울 필요는 없다 — 조금씩 시간을 다른 곳으로 옮기기."}]}, {"num": 19, "title": "고백 후 거절당했을 때 어떻게 해야 할까", "lead": "거절 이후 관계를 망치지 않는 방법.", "story": "말했고, 거절당했다. <em>\"우리 친구로 지내자\"</em> 라는 말을 들었다. 머리로는 받아들였는데 마음이 안 따라온다. 그 사람을 다시 마주칠 때마다 어색해질까 봐, 친구 관계마저 잃을까 봐 두렵다.", "body_html": "<p>거절 후의 가장 큰 함정은 \"한 번에 모든 걸 정리하려는 충동\"이다. 슬픔·창피·분노가 다 한 번에 와서, 빨리 해결하고 싶어진다. <strong>빠른 해결책은 거의 항상 관계를 더 망친다.</strong></p>\n<p>건강한 처리의 첫 단계는 <strong>\"시간이 필요하다\"는 사실을 인정</strong>하는 것이다. 거절 직후 2주 정도는 감정이 출렁인다. 이 시기에 큰 결정(절교, 연락 끊기, 매달리기)을 하지 않는 게 핵심이다.</p>\n<blockquote>거절 직후 2주는 큰 결정을 미루는 시기다. 빠른 해결책은 거의 항상 관계를 더 망친다.</blockquote>\n<p><strong>거리 두기는 필요하지만 단절은 다르다.</strong> 일주일 정도 연락 빈도를 자연스럽게 줄이면 양쪽이 회복할 공간이 생긴다. 의도적으로 차단하면 다음에 더 어색해지고, 너무 평소처럼 굴면 자기 감정을 갉아먹는다.</p>\n<p>친구 관계가 가능한지의 진짜 기준은 <strong>\"내가 그 사람을 봤을 때 흔들리지 않을 수 있는가\"</strong> 다. Yes면 친구로 가능, No면 시간이 더 필요하다. 강요하지 않고 그 시점이 자연스럽게 올 때까지 기다리는 게 정답.</p>", "summary": ["거절 직후의 큰 결정은 거의 항상 후회로 이어진다", "거리 두기는 필요하지만 단절은 다르다", "\"흔들리지 않을 수 있는가\"가 친구 관계 가능성의 기준이다"], "ws": [{"label": "급한 정리", "desc": "\"빨리 잊고 싶어\" 한 번에 끝내려 한다.", "fix": "거절 직후 2주는 결정 보류 시기. 큰 결정(절교, 매달리기)은 그 후에."}, {"label": "수치", "desc": "\"그 사람을 다시 못 보겠다\" 부담이 크다.", "fix": "시간이 필요한 게 정상이다. 강요로 회복은 안 된다. 자연스럽게 거리를 두면서 회복 기다리기."}, {"label": "미련", "desc": "\"한 번 더 시도해볼까\" 매달리고 싶다.", "fix": "거절을 한 번 더 시도하면 거절이 두 번이 된다. 그 사람의 답을 일단 받아들이고 시간 두기."}, {"label": "관계 단절", "desc": "\"친구도 못 하겠다\" 끊으려 한다.", "fix": "단절과 거리 두기는 다르다. 의도적 단절은 다음 만남을 더 어색하게 만든다."}]}, {"num": 20, "title": "썸이 끝나고 친구로 남는 게 가능한가", "lead": "가능한 경우와 불가능한 경우를 구별하는 법.", "story": "\"우리 그냥 친구로 지내자\"는 말 후로 두 달이 지났다. <em>친구처럼 보이긴 하는데 뭔가 다르다.</em> 카톡할 때 미세하게 어색하고, 마주치면 시선이 흔들린다. 친구 관계가 진짜 가능한 건지 의심이 든다.", "body_html": "<p>썸 후 친구 관계는 두 가지 조건이 맞아야 가능하다. 첫째, <strong>양쪽 다 감정이 정리되어 있어야</strong> 한다. 한 사람이라도 미련이 남아 있으면 친구 관계는 사실 \"기다림\"의 다른 이름이 된다.</p>\n<p>둘째, <strong>다른 관계 영역이 충분히 있어야</strong> 한다. 두 사람만 자주 만나면 \"왜 우린 사귀지 않지\" 질문이 계속 올라온다. 그룹 안에서, 일상의 다른 맥락에서 자연스럽게 만나는 구조가 필요하다.</p>\n<blockquote>친구 관계가 가능한지의 진짜 기준은 \"이 사람이 다른 사람과 잘 됐을 때 내가 진심으로 좋아할 수 있는가\"다.</blockquote>\n<p><strong>불가능한 경우의 신호</strong>: 한쪽이 새 연인을 만났을 때 강한 질투가 올라온다, 단둘이 만나면 미묘한 긴장이 흐른다, \"우리 다시 시도하면 어떨까\" 생각이 자주 든다. 이 신호들이 있다면 친구 관계는 가짜다.</p>\n<p><strong>가능한 경우의 신호</strong>: 그 사람이 다른 사람과 잘 됐을 때 진심으로 좋아할 수 있다, 단둘이 만나도 자연스럽다, 다른 친구와 동등한 빈도와 강도로 만난다. 이 정도면 친구 관계가 안정화된 것이다.</p>", "summary": ["썸 후 친구 관계는 양쪽 감정 정리와 다른 관계 영역이 조건이다", "한쪽이라도 미련이 남으면 친구 관계는 \"기다림\"의 다른 이름이다", "\"상대가 다른 사람과 잘 됐을 때\" 반응이 가능 여부의 가장 명확한 신호다"], "ws": [{"label": "미련", "desc": "\"친구로 지내자\"는 말을 들었지만 마음이 안 정리됐다.", "fix": "미련이 있으면 친구 관계는 가짜다. 우선 거리를 두고 감정 정리부터 — 친구 관계는 그 다음에 가능해진다."}, {"label": "억지 자연스러움", "desc": "단둘이 만나면 미묘한 긴장이 흐른다.", "fix": "그룹 만남으로 시작하기. 단둘에서의 어색함이 그룹에선 자연스러워진다. 시간이 필요하다."}, {"label": "비교 강박", "desc": "그 사람이 다른 사람과 만나면 강한 질투가 올라온다.", "fix": "질투가 크다는 건 친구가 아직 아니라는 신호. 친구 관계는 그 사람의 행복을 진심으로 좋아할 수 있을 때 가능하다."}, {"label": "관계 정의 모호", "desc": "\"친구라고 하기엔 다르고, 연인이라고 하기엔 끝났고.\"", "fix": "중간 상태는 양쪽에 부담이다. 명확하게 하나로 — 친구로 갈지, 거리를 둘지 결정하기."}]}];
+let currentIdx = 0;
+
+function scrollToWhy() {
+  document.getElementById('why').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openChapter(idx) {
+  currentIdx = idx;
+  renderChapter();
+  const modal = document.getElementById('modal');
+  modal.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.modal-body').scrollTop = 0;
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+function prevChapter() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderChapter();
+    document.querySelector('.modal-body').scrollTop = 0;
+  }
+}
+
+function nextChapter() {
+  if (currentIdx < CHAPTERS.length - 1) {
+    currentIdx++;
+    renderChapter();
+    document.querySelector('.modal-body').scrollTop = 0;
+  }
+}
+
+function renderChapter() {
+  const ch = CHAPTERS[currentIdx];
+  const body = document.getElementById('modalBody');
+
+  const wsHtml = ch.ws.map(item => `
+    <div class="mb-ws-item">
+      <div class="mb-ws-label">${item.label}</div>
+      <div class="mb-ws-desc">${item.desc}</div>
+      <div class="mb-ws-fix">→ ${item.fix}</div>
+    </div>`).join('');
+
+  const summaryHtml = ch.summary.map(s => `<li>${s}</li>`).join('');
+
+  body.innerHTML = `
+    <div class="mb-ch-label">Chapter ${String(ch.num).padStart(2,'0')}</div>
+    <h2 class="mb-title">${ch.title}</h2>
+    <div class="mb-lead">${ch.lead}</div>
+
+    ${ch.story ? `
+    <div class="mb-section">
+      <div class="mb-label">이런 적 있나요</div>
+      <div class="mb-story">${ch.story}</div>
+    </div>` : ''}
+
+    <div class="mb-section mb-body">
+      ${ch.body_html}
+    </div>
+
+    <div class="mb-section">
+      <div class="mb-label">이 챕터의 핵심</div>
+      <div class="mb-summary"><ul>${summaryHtml}</ul></div>
+    </div>
+
+    <div class="mb-section">
+      <div class="mb-label">따라쓰기 워크시트</div>
+      <div class="mb-ws">
+        <div class="mb-ws-heading">지금 내가 느끼는 감정은?</div>
+        ${wsHtml}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('navInfo').textContent = `Chapter ${String(ch.num).padStart(2,'0')} / ${CHAPTERS.length}`;
+
+  const prevCh = currentIdx > 0 ? CHAPTERS[currentIdx - 1] : null;
+  const nextCh = currentIdx < CHAPTERS.length - 1 ? CHAPTERS[currentIdx + 1] : null;
+
+  const prevTitleEl = document.getElementById('navPrevTitle');
+  const nextTitleEl = document.getElementById('navNextTitle');
+  prevTitleEl.textContent = prevCh ? `Ch${String(prevCh.num).padStart(2,'0')}. ${prevCh.title}` : '처음 챕터';
+  nextTitleEl.textContent = nextCh ? `Ch${String(nextCh.num).padStart(2,'0')}. ${nextCh.title}` : '마지막 챕터';
+
+  document.querySelector('.nav-prev').disabled = currentIdx === 0;
+  document.querySelector('.nav-next').disabled = currentIdx === CHAPTERS.length - 1;
+}
+
+// 키보드
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modal').classList.contains('is-open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') prevChapter();
+  if (e.key === 'ArrowRight') nextChapter();
+});
+
+// 스와이프 (모바일)
+let touchStartX = 0, touchStartY = 0;
+const modalBody = document.querySelector('.modal-body');
+modalBody.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+modalBody.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 80 && Math.abs(dy) < 60) {
+    if (dx > 0) prevChapter();
+    else nextChapter();
+  }
+}, { passive: true });
+</script>
+
+</body>
+</html>

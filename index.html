@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1612">
+<title>좋아하는데 왜 이렇게 불안하지 — 감정 심리 시리즈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1612;
+  --panel: #251f1a;
+  --panel-2: #2c2520;
+  --line: #322a23;
+  --ink: #f0ece4;
+  --sub: #a09885;
+  --mute: #5a5040;
+  --accent: #c4614a;
+  --gold: #d8a050;
+  --serif: 'Noto Serif KR', serif;
+  --sans: 'Noto Sans KR', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body::before {
+  content:'';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 10%, rgba(196,97,74,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 90% 95%, rgba(216,160,80,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 80px 24px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 14px;
+}
+.eyebrow::before, .eyebrow::after {
+  content:''; flex: 0 0 auto; width: 28px; height: 1px;
+  background: var(--accent); opacity: 0.4;
+}
+.eyebrow span { white-space: nowrap; }
+
+.series-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+}
+
+.series-sub {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--sub);
+  line-height: 1.85;
+  max-width: 560px;
+  margin-bottom: 56px;
+  font-style: italic;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 56px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px 26px 26px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(196,97,74,0.15);
+}
+
+.card::before {
+  content:'';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.card:hover::before { transform: scaleX(1); }
+
+.card-vol {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.card-sub {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--sub);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.card-meta {
+  font-size: 11px;
+  color: var(--mute);
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.card-meta-right {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.note {
+  background: rgba(196,97,74,0.06);
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.8;
+}
+
+.note strong { color: var(--ink); }
+
+.footer {
+  margin-top: 60px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--mute);
+  letter-spacing: 1px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .wrap { padding: 56px 20px 80px; }
+  .cards { grid-template-columns: 1fr; gap: 10px; }
+  .card { padding: 22px 20px 20px; }
+  .series-sub { margin-bottom: 44px; }
+  .eyebrow { gap: 10px; }
+  .eyebrow::before, .eyebrow::after { width: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">
+    <span>감정 심리 시리즈 · Preview</span>
+  </div>
+
+  <h1 class="series-title">좋아하는데<br>왜 이렇게 불안하지</h1>
+  <p class="series-sub">
+    썸부터 재회까지 — 감정이 흔들리는 모든 순간을 심리 구조로 풀어쓴 시리즈. 총 12권 중 일부를 미리 공개합니다.
+  </p>
+
+  <div class="section-label">현재 공개된 권</div>
+
+  <div class="cards">
+    <a class="card" href="vol01.html">
+      <div class="card-vol">Vol.01</div>
+      <div class="card-title">답장이 늦을 때 머릿속에서 벌어지는 일</div>
+      <div class="card-sub">불안의 구조를 알면 더 이상 휘둘리지 않는다</div>
+      <div class="card-meta">
+        <span>20챕터 · 약 20분</span>
+        <span class="card-meta-right">읽기 →</span>
+      </div>
+    </a>
+
+    <a class="card" href="vol02.html">
+      <div class="card-vol">Vol.02</div>
+      <div class="card-title">좋아하는 사람 앞에서 작아지는 이유</div>
+      <div class="card-sub">왜 나는 그 사람 앞에서만 내가 아닌 것 같을까</div>
+      <div class="card-meta">
+        <span>20챕터 · 약 20분</span>
+        <span class="card-meta-right">읽기 →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>이 페이지는 일반 공개되지 않습니다.</strong> 검색엔진에 노출되지 않으며, 링크를 알고 있는 사람만 접근할 수 있어요. 후기·피드백·아이디어는 언제든 환영합니다.
+  </div>
+
+  <div class="footer">
+    감정 심리 시리즈 · MindFlow<br>
+    Vol.03~12 순차 출시 예정
+  </div>
+
+</div>
+</body>
+</html>
